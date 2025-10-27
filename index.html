@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaHorizon - Empowering Citizens, Transforming Cities</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #1a1a1a;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1E824C, #1A237E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #1E824C;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1A237E 0%, #1E824C 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #1E824C;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1E824C;
+        }
+
+        /* Floating Animation */
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) { width: 80px; height: 80px; top: 20%; left: 10%; animation-delay: 0s; }
+        .shape:nth-child(2) { width: 60px; height: 60px; top: 60%; left: 80%; animation-delay: 2s; }
+        .shape:nth-child(3) { width: 100px; height: 100px; top: 40%; left: 70%; animation-delay: 4s; }
+        .shape:nth-child(4) { width: 50px; height: 50px; top: 80%; left: 20%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            scroll-margin-top: 80px; /* FIX: Added to prevent nav from covering section titles on scroll */
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1A237E;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #1E824C, #1A237E);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .highlight-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(30,130,76,0.2);
+            border-color: #1E824C;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #1A237E;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .tech-category {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #1E824C;
+        }
+
+        .tech-category h3 {
+            color: #1A237E;
+            margin-bottom: 1rem;
+        }
+
+        .tech-category ul {
+            list-style: none;
+        }
+
+        .tech-category li {
+            padding: 0.5rem 0;
+            color: #555;
+        }
+
+        .tech-category li:before {
+            content: "✓ ";
+            color: #1E824C;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Impact Section */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .impact-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 3rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #1E824C;
+        }
+
+        .impact-card h3 {
+            color: #1A237E;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .impact-card ul {
+            list-style: none;
+        }
+
+        .impact-card li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .impact-card li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #1E824C;
+            font-weight: bold;
+        }
+
+        /* Contact Form */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            color: #1A237E;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1E824C;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .team-info {
+            background: linear-gradient(135deg, #1E824C, #1A237E);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .team-info h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .team-member {
+            margin-bottom: 1.5rem;
+        }
+
+        .team-member h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-member p {
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #1A237E;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+            color: #1E824C;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 2rem;
+            top: 2rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .modal h2 {
+            color: #1A237E;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .report-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .report-form select {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .file-upload {
+            border: 2px dashed #1E824C;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .file-upload:hover {
+            background: #f8f9fa;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            animation: fadeIn 0.3s;
+            overflow-y: auto;
+        }
+
+        .dashboard-content {
+            background-color: #f8f9fa;
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 1400px;
+            position: relative;
+            animation: slideDown 0.3s;
+            min-height: 90vh;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, #1A237E, #1E824C);
+            color: white;
+            padding: 2rem 3rem;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-header h2 {
+            color: white;
+            margin: 0;
+        }
+
+        .close-dashboard {
+            background: white;
+            color: #1A237E;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .close-dashboard:hover {
+            transform: scale(1.05);
+        }
+
+        .dashboard-body {
+            padding: 2rem 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .stat-card.pending .stat-number { color: #ff9800; }
+        .stat-card.progress .stat-number { color: #2196f3; }
+        .stat-card.resolved .stat-number { color: #1E824C; }
+        .stat-card.total .stat-number { color: #1A237E; }
+
+        .dashboard-filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            border-color: #1E824C;
+            color: #1E824C;
+        }
+
+        .filter-btn.active {
+            background: #1E824C;
+            color: white;
+            border-color: #1E824C;
+        }
+
+        .dashboard-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .issues-list {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .issue-item {
+            padding: 1.5rem;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .issue-item:hover {
+            border-color: #1E824C;
+            transform: translateX(5px);
+        }
+
+        .issue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .issue-title {
+            font-weight: 600;
+            color: #1A237E;
+            font-size: 1.1rem;
+        }
+
+        .issue-status {
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #ff9800;
+        }
+
+        .status-progress {
+            background: #e3f2fd;
+            color: #2196f3;
+        }
+
+        .status-resolved {
+            background: #e8f5e9;
+            color: #1E824C;
+        }
+
+        .issue-details {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .issue-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .map-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .map-placeholder {
+            flex: 1;
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #666;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-pin {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #1E824C;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            animation: bounce 2s infinite;
+        }
+
+        .map-pin.pin1 { top: 20%; left: 30%; animation-delay: 0s; }
+        .map-pin.pin2 { top: 50%; left: 60%; animation-delay: 0.5s; background: #ff9800; }
+        .map-pin.pin3 { top: 70%; left: 40%; animation-delay: 1s; background: #2196f3; }
+
+        @keyframes bounce {
+            0%, 100% { transform: rotate(-45deg) translateY(0); }
+            50% { transform: rotate(-45deg) translateY(-10px); }
+        }
+
+        .progress-bar-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .progress-bar-container h3 {
+            color: #1A237E;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            height: 40px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .progress-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.5s;
+        }
+
+        .progress-resolved {
+            background: #1E824C;
+        }
+
+        .progress-in-progress {
+            background: #2196f3;
+        }
+
+        .progress-pending {
+            background: #ff9800;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .about-content, .impact-grid, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .modal-content {
+                margin: 10% auto;
+                padding: 2rem;
+                width: 95%;
+            }
+            .dashboard-main {
+                grid-template-columns: 1fr;
+            }
+            .dashboard-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+    <div class="nav-container">
+        <div class="logo">🌟 NovaHorizon</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#tech">Tech Stack</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+    <section id="home" class="hero">
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    <div class="hero-content">
+        <h1>Empowering Citizens.<br>Transforming Cities.</h1>
+        <p>Report civic issues like potholes, garbage, or streetlights instantly. Track resolutions in real-time.</p>
+        <div class="cta-buttons">
+            <button onclick="openReportModal()" class="btn btn-primary">Report an Issue</button>
+            <button onclick="openDashboard()" class="btn btn-secondary">View Dashboard</button>
+        </div>
+    </div>
+</section>
+
+    <div id="reportModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeReportModal()">&times;</span>
+        <h2>📝 Report a Civic Issue</h2>
+        <form class="report-form" onsubmit="submitReport(event)">
+            <div class="form-group">
+                <label>Issue Category *</label>
+                <select required>
+                    <option value="">Select category</option>
+                    <option value="pothole">🕳️ Pothole</option>
+                    <option value="garbage">🗑️ Garbage/Waste</option>
+                    <option value="streetlight">💡 Streetlight</option>
+                    <option value="drainage">🚰 Drainage/Sewage</option>
+                    <option value="road">🛣️ Road Damage</option>
+                    <option value="park">🌳 Park/Garden</option>
+                    <option value="other">📋 Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Location *</label>
+                <input type="text" placeholder="Enter location or use GPS" required>
+            </div>
+            <div class="form-group">
+                <label>Description *</label>
+                <textarea placeholder="Describe the issue in detail..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Upload Photo (Optional)</label>
+                <div class="file-upload" onclick="document.getElementById('photo-upload').click()">
+                    <input type="file" id="photo-upload" accept="image/*">
+                    <p>📸 Click to upload photo</p>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Report</button>
+        </form>
+    </div>
+</div>
+
+    <div id="dashboardModal" class="dashboard-modal">
+    <div class="dashboard-content">
+        <div class="dashboard-header">
+            <h2>📊 Issue Tracking Dashboard</h2>
+            <button class="close-dashboard" onclick="closeDashboard()">✕ Close</button>
+        </div>
+        <div class="dashboard-body">
+            <div class="stats-grid">
+                <div class="stat-card total">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-number" id="totalIssues">147</div>
+                    <div class="stat-label">Total Issues</div>
+                </div>
+                <div class="stat-card pending">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-number" id="pendingIssues">42</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card progress">
+                    <div class="stat-icon">🔄</div>
+                    <div class="stat-number" id="progressIssues">35</div>
+                    <div class="stat-label">In Progress</div>
+                </div>
+                <div class="stat-card resolved">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-number" id="resolvedIssues">70</div>
+                    <div class="stat-label">Resolved</div>
+                </div>
+            </div>
+
+            <div class="dashboard-filters">
+                <strong>Filter by:</strong>
+                <button class="filter-btn active" onclick="filterIssues('all', event)">All Issues</button>
+                <button class="filter-btn" onclick="filterIssues('pending', event)">Pending</button>
+                <button class="filter-btn" onclick="filterIssues('progress', event)">In Progress</button>
+                <button class="filter-btn" onclick="filterIssues('resolved', event)">Resolved</button>
+                <button class="filter-btn" onclick="filterIssues('pothole', event)">🕳️ Potholes</button>
+                <button class="filter-btn" onclick="filterIssues('garbage', event)">🗑️ Garbage</button>
+                <button class="filter-btn" onclick="filterIssues('streetlight', event)">💡 Streetlights</button>
+            </div>
+
+            <div class="dashboard-main">
+                <div class="issues-list" id="issuesList"></div>
+                <div class="map-container">
+                    <h3 style="color: #1A237E; margin-bottom: 1rem;">📍 Live Issue Map</h3>
+                    <div class="map-placeholder">
+                        <div class="map-pin pin1"></div>
+                        <div class="map-pin pin2"></div>
+                        <div class="map-pin pin3"></div>
+                        <div style="z-index: 10; text-align: center;">
+                            <p style="font-size: 3rem; margin-bottom: 0.5rem;">🗺️</p>
+                            <p style="font-weight: 600;">Interactive Map View</p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Issues marked by location</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <h3>Overall Resolution Progress</h3>
+                <div class="progress-bar">
+                    <div class="progress-segment progress-resolved" style="width: 48%;">Resolved 48%</div>
+                    <div class="progress-segment progress-in-progress" style="width: 24%;">In Progress 24%</div>
+                    <div class="progress-segment progress-pending" style="width: 28%;">Pending 28%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <section id="about">
+    <h2>About NovaHorizon</h2>
+    <div class="about-content">
+        <div class="about-text">
+            <p>NovaHorizon is a revolutionary crowdsourced civic issue reporting and resolution system designed to bridge the gap between citizens and municipal authorities.</p>
+            <p>Our platform empowers every citizen to become an active participant in urban governance, reporting issues from potholes to broken streetlights with just a few taps.</p>
+            <p>Through real-time tracking, AI-powered prioritization, and transparent communication, we're building smarter, more responsive cities for tomorrow.</p>
+        </div>
+        <div class="highlight-box">
+            <h3>🏆 Smart India Hackathon 2025</h3>
+            <p>Proudly submitted under the Clean & Green Technology theme</p>
+            <p style="margin-top: 1.5rem; font-size: 1.1rem;">Building sustainable solutions for smarter governance and cleaner communities</p>
+        </div>
+    </div>
+</section>
+
+    <section id="features">
+    <h2>Powerful Features</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📸</div>
+            <h3>Photo & Text Reports</h3>
+            <p>Capture and report issues instantly with photos or detailed descriptions for accurate documentation.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>Location Tagging</h3>
+            <p>Automatic GPS location tagging with Google Maps integration for precise issue identification.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3>Real-time Updates</h3>
+            <p>WebSocket-powered live updates keep you informed about issue status changes instantly.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>AI Priority Detection</h3>
+            <p>Machine learning algorithms automatically prioritize critical issues for faster resolution.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🗣️</div>
+            <h3>Multilingual Support</h3>
+            <p>Available in multiple languages to ensure accessibility for all citizens.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>DigiLocker Verification</h3>
+            <p>Secure identity verification through DigiLocker integration for trusted reporting.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Offline Mode</h3>
+            <p>Report issues even without internet connectivity. Syncs automatically when connected.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📢</div>
+            <h3>Social Media Escalation</h3>
+            <p>Automatic escalation to social media for critical issues requiring immediate attention.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Integrated Payments</h3>
+            <p>Seamless payment system for fines, fees, and civic services.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🏅</div>
+            <h3>Reputation Scores</h3>
+            <p>Gamified user engagement with reputation points for active civic participation.</p>
+        </div>
+    </div>
+</section>
+
+    <section id="tech">
+    <h2>Technology Stack</h2>
+    <div class="tech-stack">
+        <div class="tech-category">
+            <h3>Frontend</h3>
+            <ul>
+                <li>React Native (Mobile)</li>
+                <li>Next.js (Web)</li>
+                <li>TailwindCSS</li>
+                <li>Responsive Design</li>
+            </ul>
+        </div>
+        <div class="tech-category">
+            <h3>Backend</h3>
+            <ul>
+                <li>Django Framework</li>
+                <li>FastAPI</li>
+                <li>WebSocket Support</li>
+                <li>RESTful APIs</li>
+            </ul>
+        </div>
+        <div class="tech-category">
+            <h3>Database</h3>
+            <ul>
+                <li>PostgreSQL</li>
+                <li>MongoDB</li>
+                <li>Redis Caching</li>
+                <li>Data Analytics</li>
+            </ul>
+        </div>
+        <div class="tech-category">
+            <h3>Cloud & Services</h3>
+            <ul>
+                <li>AWS Cloud</li>
+                <li>Google Maps API</li>
+                <li>DigiLocker API</li>
+                <li>Payment Gateway</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+    <section id="impact">
+    <h2>Creating Real Impact</h2>
+    <div class="impact-grid">
+        <div class="impact-card">
+            <h3>For Citizens 👥</h3>
+            <ul>
+                <li>Faster response times to civic issues</li>
+                <li>Complete transparency in resolution process</li>
+                <li>Build trust in governance systems</li>
+                <li>Empower community participation</li>
+                <li>Track multiple issues from one platform</li>
+                <li>Receive timely notifications and updates</li>
+            </ul>
+        </div>
+        <div class="impact-card">
+            <h3>For Municipal Staff 🏛️</h3>
+            <ul>
+                <li>Streamlined and efficient workflows</li>
+                <li>AI-powered intelligent routing</li>
+                <li>Data-driven decision making</li>
+                <li>Enhanced accountability metrics</li>
+                <li>Reduced operational costs</li>
+                <li>Better resource allocation</li>
+            </ul>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 3rem; font-size: 1.5rem; color: #1E824C; font-weight: 600;">
+        "Every report matters. Every action counts."
+    </div>
+</section>
+
+    <section id="contact">
+    <h2>Get In Touch</h2>
+    <div class="contact-container">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="your.email@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea placeholder="Tell us about your inquiry..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+        <div class="team-info">
+            <h3>Team NovaHorizon</h3>
+            <div class="team-member">
+                <h4>Project Lead</h4>
+                <p>Driving vision and strategy</p>
+            </div>
+            <div class="team-member">
+                <h4>Tech Lead</h4>
+                <p>Architecture and development</p>
+            </div>
+            <div class="team-member">
+                <h4>Design Lead</h4>
+                <p>UX/UI and user experience</p>
+            </div>
+            <div class="team-member">
+                <h4>Data Scientist</h4>
+                <p>AI and analytics</p>
+            </div>
+            <div style="margin-top: 2rem;">
+                <p><strong>Smart India Hackathon 2025</strong></p>
+                <p>Clean & Green Technology Theme</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer>
+    <p>&copy; 2025 NovaHorizon. Built for Smart India Hackathon 2025.</p>
+    <p>Empowering citizens to create cleaner, greener, and smarter cities.</p>
+    <div class="social-links">
+        <a href="#" title="GitHub">⚙️</a>
+        <a href="#" title="LinkedIn">💼</a>
+        <a href="#" title="Twitter">🐦</a>
+    </div>
+</footer>
+
+<script>
+    // Sample issues data
+    const issuesData = [
+        { id: 1, title: "Large pothole on MG Road", category: "pothole", status: "pending", location: "MG Road, Sector 14", date: "Oct 25, 2025", priority: "High" },
+        { id: 2, title: "Garbage accumulation near park", category: "garbage", status: "progress", location: "Central Park, Jubilee Hills", date: "Oct 24, 2025", priority: "Medium" },
+        { id: 3, title: "Streetlight not working", category: "streetlight", status: "resolved", location: "Banjara Hills, Road 12", date: "Oct 23, 2025", priority: "Low" },
+        { id: 4, title: "Drainage overflow issue", category: "drainage", status: "pending", location: "Ameerpet Circle", date: "Oct 26, 2025", priority: "High" },
+        { id: 5, title: "Road damage after construction", category: "road", status: "progress", location: "Hitech City", date: "Oct 22, 2025", priority: "Medium" },
+        { id: 6, title: "Multiple potholes in residential area", category: "pothole", status: "pending", location: "Kondapur, Phase 2", date: "Oct 25, 2025", priority: "High" },
+        { id: 7, title: "Overflowing garbage bins", category: "garbage", status: "resolved", location: "Madhapur Main Road", date: "Oct 21, 2025", priority: "Medium" },
+        { id: 8, title: "Broken streetlight pole", category: "streetlight", status: "progress", location: "Gachibowli", date: "Oct 24, 2025", priority: "High" },
+    ];
+
+    let currentFilter = 'all';
+
+    function openReportModal() {
+        document.getElementById('reportModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeReportModal() {
+        document.getElementById('reportModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    function submitReport(event) {
+        event.preventDefault();
+        alert('✅ Thank you! Your civic issue has been reported successfully.\n\nYou will receive updates via notification as we work to resolve it.');
+        closeReportModal();
+        event.target.reset();
+    }
+
+    function openDashboard() {
+        document.getElementById('dashboardModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        renderIssues();
+    }
+
+    function closeDashboard() {
+        document.getElementById('dashboardModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // FIX: Added 'event' parameter to fix JS error
+    function filterIssues(filter, event) {
+        currentFilter = filter;
+
+        // Update active button
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+
+        renderIssues();
+    }
+
+    function renderIssues() {
+        const issuesList = document.getElementById('issuesList');
+        let filteredIssues = issuesData;
+
+        if (currentFilter !== 'all') {
+            filteredIssues = issuesData.filter(issue =>
+                issue.status === currentFilter || issue.category === currentFilter
+            );
+        }
+
+        const statusIcons = {
+            pending: '⏳',
+            progress: '🔄',
+            resolved: '✅'
+        };
+
+        issuesList.innerHTML = filteredIssues.map(issue => `
+            <div class="issue-item">
+                <div class="issue-header">
+                    <div class="issue-title">${statusIcons[issue.status]} ${issue.title}</div>
+                    <span class="issue-status status-${issue.status}">
+                        ${issue.status.charAt(0).toUpperCase() + issue.status.slice(1)}
+                    </span>
+                </div>
+                <div class="issue-details">
+                    <strong>Priority:</strong> ${issue.priority} | 
+                    <strong>Category:</strong> ${issue.category.charAt(0).toUpperCase() + issue.category.slice(1)}
+                </div>
+                <div class="issue-location">
+                    📍 ${issue.location} • ${issue.date}
+                </div>
+            </div>
+        `).join('');
+
+        if (filteredIssues.length === 0) {
+            issuesList.innerHTML = '<div style="text-align: center; padding: 3rem; color: #999;">No issues found for this filter.</div>';
+        }
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const reportModal = document.getElementById('reportModal');
+        const dashboardModal = document.getElementById('dashboardModal');
+
+        if (event.target === reportModal) {
+            closeReportModal();
+        }
+        if (event.target === dashboardModal) {
+            closeDashboard();
+        }
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault();
+        alert('Thank you for your message! We will get back to you soon.');
+        event.target.reset();
+    }
+
+    // Smooth scroll enhancement
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target); // FIX: Stop observing after animation
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('section').forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(20px)';
+        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(section);
+    });
+</script>
+</body>
+</html>
